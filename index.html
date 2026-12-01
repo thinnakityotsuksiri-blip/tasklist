@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#1f2924" />
     <meta name="description" content="จัดการงานตามวัน กำหนดความสำคัญ และติดตามวันครบกำหนด" />
     <title>สเต็ป | จัดการงานและปฏิทิน</title>
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <link rel="stylesheet" href="/styles.css" />
-    <script src="/app.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
-        <a class="brand" href="/" aria-label="กลับหน้าหลักสเต็ป">
+        <a class="brand" href="./" aria-label="กลับหน้าหลักสเต็ป">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M6.75 12.4 10.2 16l7.1-8" /></svg>
           </span>
@@ -184,7 +184,7 @@
     </dialog>
 
     <dialog class="task-dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
-      <form id="profile-form" method="dialog"><div class="dialog-header"><div><p class="eyebrow">โปรไฟล์ของฉัน</p><h2 id="profile-title">รู้จักตัวเองมากขึ้น</h2></div><button class="icon-button close-dialog" id="close-profile" type="button" aria-label="ปิดหน้าต่าง"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" /></svg></button></div><div class="profile-editor"><div class="avatar-editor"><img id="avatar-preview" src="/logo.svg" alt="รูปโปรไฟล์" /><label class="button button-secondary" for="avatar-input">เลือกรูป</label><input id="avatar-input" type="file" accept="image/*" /></div><div><label class="field-label" for="profile-name">ชื่อที่ใช้แสดง</label><input class="text-input" id="profile-name" maxlength="40" placeholder="เช่น มิน" /><label class="field-label" for="profile-bio">ประวัติหรือคำแนะนำตัว</label><textarea class="text-input" id="profile-bio" rows="4" maxlength="240" placeholder="เล่าเป้าหมายหรือสิ่งที่กำลังโฟกัส"></textarea><p class="profile-history" id="profile-history"></p></div></div><div class="dialog-actions"><button class="button button-ghost" id="cancel-profile" type="button">ยกเลิก</button><button class="button button-primary" type="submit">บันทึกโปรไฟล์</button></div></form>
+      <form id="profile-form" method="dialog"><div class="dialog-header"><div><p class="eyebrow">โปรไฟล์ของฉัน</p><h2 id="profile-title">รู้จักตัวเองมากขึ้น</h2></div><button class="icon-button close-dialog" id="close-profile" type="button" aria-label="ปิดหน้าต่าง"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" /></svg></button></div><div class="profile-editor"><div class="avatar-editor"><img id="avatar-preview" src="logo.svg" alt="รูปโปรไฟล์" /><label class="button button-secondary" for="avatar-input">เลือกรูป</label><input id="avatar-input" type="file" accept="image/*" /></div><div><label class="field-label" for="profile-name">ชื่อที่ใช้แสดง</label><input class="text-input" id="profile-name" maxlength="40" placeholder="เช่น มิน" /><label class="field-label" for="profile-bio">ประวัติหรือคำแนะนำตัว</label><textarea class="text-input" id="profile-bio" rows="4" maxlength="240" placeholder="เล่าเป้าหมายหรือสิ่งที่กำลังโฟกัส"></textarea><p class="profile-history" id="profile-history"></p></div></div><div class="dialog-actions"><button class="button button-ghost" id="cancel-profile" type="button">ยกเลิก</button><button class="button button-primary" type="submit">บันทึกโปรไฟล์</button></div></form>
     </dialog>
 
     <dialog class="task-dialog routine-dialog" id="routine-dialog" aria-labelledby="routine-dialog-title">
