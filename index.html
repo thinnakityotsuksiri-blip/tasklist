@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1f2924" />
+    <meta name="description" content="จัดการงานตามวัน กำหนดความสำคัญ และติดตามวันครบกำหนด" />
+    <title>สเต็ป | จัดการงานและปฏิทิน</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="กลับหน้าหลักสเต็ป">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6.75 12.4 10.2 16l7.1-8" /></svg>
+          </span>
+          <span class="brand-copy">
+            <strong>สเต็ป</strong>
+            <span>จัดการวันให้ชัดขึ้น</span>
+          </span>
+        </a>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="เมนูหลัก">
+          <button class="side-nav-item is-active" type="button" data-view="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></svg>
+            <span>ภาพรวม</span>
+          </button>
+          <button class="side-nav-item" type="button" data-view="calendar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2" /><path d="M8 3.5v4M16 3.5v4M4 10h16" /></svg>
+            <span>ปฏิทิน</span>
+            <span class="nav-count" id="calendar-nav-count">0</span>
+          </button>
+          <button class="side-nav-item" type="button" data-view="overdue">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 7.5v5l3 1.75" /></svg>
+            <span>ต้องติดตาม</span>
+            <span class="nav-count nav-count-warm" id="overdue-nav-count">0</span>
+          </button>
+          <button class="side-nav-item" type="button" data-view="reports">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-7" /><path d="M3.5 19.5h17" /></svg>
+            <span>รายงานงาน</span>
+          </button>
+          <button class="side-nav-item" type="button" data-view="routines">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3.5v4M16 3.5v4M4 10h16M8 14h.1M12 14h.1M16 14h.1M8 17h.1M12 17h.1" /></svg>
+            <span>กิจวัตร</span>
+          </button>
+          <button class="side-nav-item" type="button" data-view="routine-reports">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-7" /><path d="M3.5 19.5h17" /></svg>
+            <span>รายงานกิจวัตร</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-section-label side-label-lower">LABELS</div>
+        <div class="priority-legend">
+          <span><i class="legend-dot legend-high"></i>สำคัญสูง</span>
+          <span><i class="legend-dot legend-medium"></i>สำคัญกลาง</span>
+          <span><i class="legend-dot legend-low"></i>สำคัญต่ำ</span>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="storage-status"><span class="status-dot"></span><span>บันทึกในเบราว์เซอร์</span></div>
+          <span class="sidebar-caption">ทำทีละอย่างก็เพียงพอแล้ว</span>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb"><span class="breadcrumb-muted">พื้นที่ของฉัน</span><span>/</span><strong id="breadcrumb-current">ภาพรวม</strong></div>
+          <div class="topbar-actions"><button class="language-toggle" id="language-toggle" type="button" aria-label="เปลี่ยนเป็นภาษาอังกฤษ">EN</button><div class="notification-wrap"><button class="notification-button" id="notification-button" type="button" aria-label="เปิดรายการแจ้งเตือน" aria-expanded="false" aria-controls="notification-popover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg><span class="notification-label" id="notification-status">เปิดแจ้งเตือน</span></button><div class="notification-popover" id="notification-popover" hidden role="dialog" aria-label="รายการแจ้งเตือน"><div class="notification-popover-head"><strong>แจ้งเตือนของคุณ</strong><button class="icon-button" id="close-notification-popover" type="button" aria-label="ปิดรายการแจ้งเตือน">×</button></div><div class="notification-summary" id="notification-summary" hidden><div class="alert-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 3.8 19h16.4L12 4Z" /><path d="M12 9v4M12 16.5v.1" /></svg></div><div class="notification-summary-copy"><strong id="notification-summary-title"></strong><span id="notification-summary-description"></span></div></div><div class="notification-list" id="notification-list"></div><button class="notification-enable" id="notification-enable" type="button">เปิดการแจ้งเตือนบนเบราว์เซอร์</button></div></div><button class="user-chip" id="profile-button" type="button" aria-label="เปิดโปรไฟล์ของฉัน">ฉัน</button></div>
+        </header>
+
+        <div class="main-content">
+          <section class="page-intro" data-view-panel="overview" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow">MY WORKSPACE · <span id="today-label">วันนี้</span></p>
+              <h1 id="page-title">จัดการวันของคุณ<span class="accent-dot">.</span></h1>
+              <p class="page-description">วางงานลงบนปฏิทิน ตั้งสิ่งสำคัญ แล้วค่อย ๆ เคลียร์ไปทีละเรื่อง</p>
+            </div>
+          </section>
+
+          <section class="stats-grid" data-view-panel="overview" aria-label="สรุปงาน">
+            <article class="stat-card stat-card-dark">
+              <div class="stat-card-head"><span>งานทั้งหมด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7.5h12M6 12h12M6 16.5h8" /></svg></div>
+              <strong class="stat-value" id="total-count">0</strong>
+              <span class="stat-foot">รายการในพื้นที่ของฉัน</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-head"><span>เสร็จแล้ว</span><svg class="stat-icon-teal" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.2 3.2L17.8 8" /></svg></div>
+              <strong class="stat-value" id="done-count">0</strong>
+              <span class="stat-foot">ก้าวที่ทำสำเร็จ</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-head"><span>เลยกำหนด</span><svg class="stat-icon-coral" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" /><path d="M12 8v4.5l3 1.75" /></svg></div>
+              <strong class="stat-value" id="overdue-count">0</strong>
+              <span class="stat-foot">งานที่ควรกลับมาดู</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-card-head"><span>สำคัญสูง</span><svg class="stat-icon-amber" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.8-3.8 3.7.9 5.2-4.6-2.4-4.6 2.4.9-5.2-3.8-3.7 5.2-.8L12 4Z" /></svg></div>
+              <strong class="stat-value" id="high-count">0</strong>
+              <span class="stat-foot">งานที่ควรโฟกัสก่อน</span>
+            </article>
+          </section>
+
+          <div class="dashboard-grid" id="calendar-section" data-view-panel="overview calendar">
+            <section class="panel calendar-panel" aria-labelledby="calendar-title">
+              <div class="panel-header calendar-header">
+                <div><p class="eyebrow">วางแผนล่วงหน้า</p><h2 id="calendar-title">ปฏิทินของฉัน</h2></div>
+                <div class="month-controls">
+                  <button class="button button-primary calendar-add-task" id="add-task-button" data-calendar-only hidden type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span>เพิ่มงานใหม่</span></button>
+                  <button class="icon-button" id="previous-month" type="button" aria-label="เดือนก่อนหน้า"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" /></svg></button>
+                  <strong id="month-label">เดือนนี้</strong>
+                  <button class="icon-button" id="next-month" type="button" aria-label="เดือนถัดไป"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" /></svg></button>
+                </div>
+              </div>
+              <div class="calendar-weekdays" aria-hidden="true"><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span><span>อา</span></div>
+              <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="ปฏิทินรายเดือน"></div>
+              <div class="calendar-key" aria-label="คำอธิบายสัญลักษณ์ปฏิทิน"><span class="key-label-today" tabindex="0" title="วันที่ปัจจุบันที่กำลังดูอยู่" data-tooltip="วันที่ปัจจุบัน"><i class="key-dot key-today"></i>วันนี้</span><span class="key-label-task" tabindex="0" title="วันที่มีรายการงานตามกำหนด" data-tooltip="มีงานตามกำหนด"><i class="key-dot key-task"></i>มีงาน</span><span class="key-label-overdue" tabindex="0" title="งานที่เลยวันครบกำหนดแล้ว" data-tooltip="งานเลยกำหนด"><i class="key-dot key-overdue"></i>เลยกำหนด</span><span class="key-label-holiday" tabindex="0" title="วันหยุดราชการหรือวันหยุดพิเศษ" data-tooltip="วันหยุดราชการ/วันหยุดพิเศษ"><i class="key-dot key-holiday"></i>วันหยุด</span><span class="key-label-important" tabindex="0" title="วันสำคัญที่ไม่ใช่วันหยุดโดยอัตโนมัติ" data-tooltip="วันสำคัญ (ไม่ใช่วันหยุดเสมอไป)"><i class="key-dot key-important"></i>วันสำคัญ</span><span class="key-label-festival" tabindex="0" title="เทศกาลหรือประเพณีไทย" data-tooltip="เทศกาล/ประเพณี"><i class="key-dot key-festival"></i>เทศกาล</span></div>
+            </section>
+
+            <section class="panel agenda-panel" aria-labelledby="agenda-title">
+              <div class="panel-header agenda-header">
+                <div><p class="eyebrow">วันนัดหมาย</p><h2 id="agenda-title">งานในวันนี้</h2><span class="selected-date-label" id="selected-date-label">เลือกวันที่จากปฏิทิน</span><span class="calendar-event-label" id="calendar-event-label" hidden></span></div>
+              </div>
+              <div class="agenda-list" id="agenda-list" aria-live="polite"></div>
+              <div class="agenda-empty" id="agenda-empty" hidden><span class="agenda-empty-mark">○</span><p>วันนี้ยังโล่งอยู่<br /><span>ใช้ปุ่มเพิ่มงานใหม่ด้านบนเพื่อเริ่มรายการ</span></p></div>
+            </section>
+          </div>
+
+          <section class="panel tasks-panel" id="tasks-section" data-view-panel="overdue" hidden aria-labelledby="task-section-title">
+            <div class="panel-header tasks-header">
+              <div><p class="eyebrow">รายการทั้งหมด</p><h2 id="task-section-title">งานของฉัน <span id="visible-count" class="heading-count">0</span></h2></div>
+              <div class="completion-wrap"><span id="completion-label">0% เสร็จแล้ว</span><div class="progress-track" role="progressbar" aria-label="ความคืบหน้าของงาน" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-bar" id="progress-bar"></span></div></div>
+            </div>
+            <div class="task-toolbar">
+              <label class="search-box" for="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" /><path d="m16 16 4.1 4.1" /></svg><span class="visually-hidden">ค้นหางาน</span><input id="search-input" type="search" placeholder="ค้นหาชื่องานหรือรายละเอียด..." autocomplete="off" /></label>
+              <div class="filter-tabs" role="tablist" aria-label="กรองรายการงาน"><button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">ทั้งหมด</button><button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="pending">กำลังทำ</button><button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="done">เสร็จแล้ว</button><button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="overdue">เลยกำหนด</button></div>
+              <div class="task-bulk-actions" aria-label="จัดการหลายรายการ"><button class="text-action" id="clear-completed" type="button">ล้างงานที่เสร็จแล้ว</button><button class="text-action" id="move-overdue" type="button">เลื่อนงานค้างไปพรุ่งนี้</button></div>
+            </div>
+            <div id="task-list" class="task-list" aria-live="polite"></div>
+            <div id="empty-state" class="empty-state" hidden><div class="empty-illustration" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="6" /><path d="M23 24h18M23 32h18M23 40h10" /><path d="m39 41 3 3 6-7" /></svg></div><h3 id="empty-title">ยังไม่มีรายการงาน</h3><p id="empty-description">ใช้ปุ่มเพิ่มงานใหม่ด้านบนเพื่อเริ่มรายการ</p></div>
+          </section>
+
+          <section class="panel report-panel" id="reports-section" data-view-panel="reports" hidden aria-labelledby="reports-title">
+            <div class="panel-header report-header"><div><p class="eyebrow">WORKSPACE · สรุปผลงาน</p><h2 id="reports-title">รายงานงาน</h2><span class="selected-date-label" id="report-month">เดือนนี้</span></div><label class="report-range-label" for="report-range" id="report-range-label">ช่วงเวลา<select class="report-range" id="report-range"><option value="month">เดือนนี้</option><option value="7days">7 วันที่ผ่านมา</option><option value="previous">เดือนก่อน</option></select></label></div>
+            <div class="report-kpis"><article class="report-kpi report-kpi-done"><span>ทำแล้ว</span><strong id="report-completed">0</strong><small>งานที่ปิดได้ในเดือนนี้</small></article><article class="report-kpi report-kpi-overdue"><span>เลยกำหนด</span><strong id="report-overdue">0</strong><small>งานที่ควรกลับมาดู</small></article><article class="report-kpi"><span>งานทั้งหมด</span><strong id="report-total">0</strong><small>งานที่อยู่ในช่วงเดือนนี้</small></article><article class="report-kpi"><span>อัตราสำเร็จ</span><strong id="report-rate">0%</strong><small>สัดส่วนงานที่ทำแล้ว</small></article></div>
+            <div class="report-shortcuts"><button class="button button-ghost" id="report-overdue-link" type="button">ดูงานเลยกำหนด</button><button class="button button-ghost" id="report-calendar-link" type="button">เปิดปฏิทิน</button></div>
+            <div class="report-grid"><div class="report-card report-ring-card"><div><p class="eyebrow">ภาพรวม</p><h3>จังหวะของช่วงนี้</h3><p class="report-insight" id="report-insight">กำลังคำนวณข้อมูลของคุณ</p></div><div class="report-ring" id="report-ring" aria-label="อัตราสำเร็จ"><span id="report-ring-label">0%</span></div></div><div class="report-card"><p class="eyebrow">แยกตามสถานะ</p><h3>งานในช่วงนี้</h3><div class="report-bars" id="report-bars"></div></div><div class="report-card report-trend-card"><p class="eyebrow">แนวโน้ม</p><h3>ทำเสร็จรายวัน</h3><div class="report-trend" id="report-trend"></div></div></div>
+          </section>
+
+          <section class="panel routine-panel" id="routines-section" data-view-panel="routines" hidden aria-labelledby="routines-title">
+            <div class="panel-header routine-header"><div><p class="eyebrow">WORKSPACE · ทำซ้ำให้เป็นจังหวะ</p><h2 id="routines-title">สิ่งที่ทำประจำวัน</h2><span class="selected-date-label" id="routine-summary">เพิ่มกิจวัตรเล็ก ๆ ที่อยากทำให้สม่ำเสมอ</span></div><button class="button button-primary" id="add-routine-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span>เพิ่มกิจวัตร</span></button></div>
+            <div id="routine-overview"><p class="routine-helper">เปิดเฉพาะวันที่อยากดูแลตัวเอง · วันปิดจะเก็บข้อมูลเดิมไว้และกลับมาเปิดได้เสมอ</p><div class="routine-grid" id="routine-grid"></div></div>
+            <div class="routine-day-workspace" id="routine-day-workspace" hidden>
+              <div class="routine-day-toolbar"><button class="button button-ghost" id="back-to-routine-week" type="button">← กลับไปดูทั้งสัปดาห์</button><div><p class="eyebrow">DAILY TIMELINE</p><h3 id="routine-day-title">วันจันทร์</h3></div><button class="button button-primary" id="add-day-routine" type="button">+ เพิ่มช่วงเวลา</button></div>
+              <div class="routine-time-range"><label class="field-label" for="routine-day-start">เริ่มวัน</label><input class="text-input" id="routine-day-start" type="time" value="06:00" /><span>ถึง</span><label class="field-label" for="routine-day-end">จบวัน</label><input class="text-input" id="routine-day-end" type="time" value="22:00" /><button class="text-action" id="save-day-range" type="button">บันทึกช่วงเวลา</button></div>
+              <div class="routine-timeline" id="routine-timeline"></div>
+            </div>
+          </section>
+          <section class="panel report-panel routine-report-panel" id="routine-reports-section" data-view-panel="routine-reports" hidden aria-labelledby="routine-reports-title">
+            <div class="panel-header report-header"><div><p class="eyebrow">WORKSPACE · สรุปกิจวัตร</p><h2 id="routine-reports-title">รายงานสิ่งที่ทำประจำวัน</h2><span class="selected-date-label">ดูความสม่ำเสมอของแต่ละวันในสัปดาห์</span></div><label class="report-range-label" for="routine-report-range" id="routine-report-range-label">ช่วงเวลา<select class="report-range" id="routine-report-range"><option value="week">สัปดาห์นี้</option><option value="7days">7 วันที่ผ่านมา</option></select></label></div>
+            <div class="report-kpis"><article class="report-kpi report-kpi-done"><span>ทำแล้ว</span><strong id="routine-report-completed">0</strong><small>ช่วงเวลาที่ติ๊กเสร็จ</small></article><article class="report-kpi"><span>ทั้งหมด</span><strong id="routine-report-total">0</strong><small>ช่วงเวลาที่วางไว้</small></article><article class="report-kpi"><span>อัตราทำตาม</span><strong id="routine-report-rate">0%</strong><small>ความสม่ำเสมอรวม</small></article><article class="report-kpi"><span>ต่อเนื่อง</span><strong id="routine-report-streak">0 วัน</strong><small>วันที่ทำครบทุกช่วง</small></article><article class="report-kpi"><span>วันที่ดีที่สุด</span><strong id="routine-report-best">—</strong><small>จากข้อมูลช่วงนี้</small></article></div>
+            <div class="report-card routine-report-card"><p class="eyebrow">แยกตามวัน</p><h3>จังหวะของสัปดาห์</h3><div class="report-bars" id="routine-report-bars"></div></div>
+          </section>
+
+          <footer class="footer-note"><span>สเต็ป · วางแผนให้ชัด แล้วลงมือทีละก้าว</span><span>กด N เพื่อเพิ่มงานอย่างรวดเร็ว</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+      <form id="task-form" method="dialog">
+        <div class="dialog-header"><div><p class="eyebrow" id="dialog-eyebrow">รายการใหม่</p><h2 id="dialog-title">เพิ่มงานที่ต้องทำ</h2></div><button class="icon-button close-dialog" id="close-dialog" type="button" aria-label="ปิดหน้าต่าง"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" /></svg></button></div>
+        <div class="form-fields">
+          <label class="field-label" for="task-title">ชื่องาน <span>*</span></label><input class="text-input" id="task-title" name="title" type="text" maxlength="120" placeholder="เช่น ส่งสรุปงานให้ทีม" required />
+          <div class="form-grid"><div><label class="field-label" for="task-due-date">วันครบกำหนด</label><input class="text-input" id="task-due-date" name="dueDate" type="date" /></div><div><label class="field-label" for="task-priority">ระดับความสำคัญ</label><select class="text-input" id="task-priority" name="priority"><option value="high">สูง · ต้องทำก่อน</option><option value="medium" selected>กลาง · สำคัญ</option><option value="low">ต่ำ · ทำเมื่อพร้อม</option></select></div></div>
+          <div class="form-grid"><div><label class="field-label" for="task-reminder">แจ้งเตือน</label><select class="text-input" id="task-reminder" name="reminder"><option value="none">ไม่ตั้งแจ้งเตือน</option><option value="on-due">เมื่อถึงวันครบกำหนด</option><option value="day-before">ก่อนครบกำหนด 1 วัน</option></select></div><div><label class="field-label" for="task-details">รายละเอียด <small>(ถ้ามี)</small></label><input class="text-input" id="task-details" name="details" type="text" maxlength="300" placeholder="รายละเอียดสั้น ๆ" /></div></div>
+          <p class="field-hint"><span id="title-character-count">0</span>/120 ตัวอักษร · งานจะปรากฏในปฏิทินตามวันที่เลือก</p>
+        </div>
+        <div class="dialog-actions"><button class="button button-ghost" id="cancel-dialog" type="button">ยกเลิก</button><button class="button button-primary" type="submit" id="save-task">บันทึกงาน</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="task-dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
+      <form id="profile-form" method="dialog"><div class="dialog-header"><div><p class="eyebrow">โปรไฟล์ของฉัน</p><h2 id="profile-title">รู้จักตัวเองมากขึ้น</h2></div><button class="icon-button close-dialog" id="close-profile" type="button" aria-label="ปิดหน้าต่าง"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" /></svg></button></div><div class="profile-editor"><div class="avatar-editor"><img id="avatar-preview" src="/logo.svg" alt="รูปโปรไฟล์" /><label class="button button-secondary" for="avatar-input">เลือกรูป</label><input id="avatar-input" type="file" accept="image/*" /></div><div><label class="field-label" for="profile-name">ชื่อที่ใช้แสดง</label><input class="text-input" id="profile-name" maxlength="40" placeholder="เช่น มิน" /><label class="field-label" for="profile-bio">ประวัติหรือคำแนะนำตัว</label><textarea class="text-input" id="profile-bio" rows="4" maxlength="240" placeholder="เล่าเป้าหมายหรือสิ่งที่กำลังโฟกัส"></textarea><p class="profile-history" id="profile-history"></p></div></div><div class="dialog-actions"><button class="button button-ghost" id="cancel-profile" type="button">ยกเลิก</button><button class="button button-primary" type="submit">บันทึกโปรไฟล์</button></div></form>
+    </dialog>
+
+    <dialog class="task-dialog routine-dialog" id="routine-dialog" aria-labelledby="routine-dialog-title">
+          <form id="routine-form" method="dialog"><div class="dialog-header"><div><p class="eyebrow">กิจวัตรใหม่</p><h2 id="routine-dialog-title">เพิ่มสิ่งที่ทำประจำ</h2></div><button class="icon-button close-dialog" id="close-routine" type="button" aria-label="ปิดหน้าต่าง"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" /></svg></button></div><div class="form-grid"><div><label class="field-label" for="routine-day">วัน</label><select class="text-input" id="routine-day"><option value="1">จันทร์</option><option value="2">อังคาร</option><option value="3">พุธ</option><option value="4">พฤหัสบดี</option><option value="5">ศุกร์</option><option value="6">เสาร์</option><option value="7">อาทิตย์</option></select></div><div><label class="field-label" for="routine-start">เริ่มเวลา</label><input class="text-input" id="routine-start" type="time" value="09:00" /></div></div><div class="form-grid"><div><label class="field-label" for="routine-end">จบเวลา</label><input class="text-input" id="routine-end" type="time" value="10:00" /></div><div></div></div><label class="field-label" for="routine-title">สิ่งที่อยากทำ <span>*</span></label><input class="text-input" id="routine-title" maxlength="100" placeholder="เช่น เดินรับแดด 20 นาที" required /><div class="dialog-actions"><button class="button button-ghost" id="cancel-routine" type="button">ยกเลิก</button><button class="button button-primary" type="submit">เพิ่มกิจวัตร</button></div></form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
